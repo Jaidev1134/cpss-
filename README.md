@@ -1,0 +1,67 @@
+# Aptitude Lab — independent educational practice
+
+A sky-blue and white browser-based collection of original aptitude exercises, designed for accessible practice rather than reproducing or predicting any official selection examination. This project is not affiliated with DRDO, the Indian Air Force, or an examination authority. No official CPSS/PABT test items, screens, software, hardware calibration, scoring weights, norms or cutoffs are reproduced. It does not determine selection readiness or predict passing.
+
+## Run locally
+
+Requires Node.js 20 or later. No external packages, accounts or build tools.
+
+```sh
+npm start
+# open http://127.0.0.1:4173
+npm test
+npm run check
+```
+
+Windows: double-click `Start App.cmd`, or open a terminal in the repository and run `npm start`. Keep the terminal open while using the app. If the port is occupied, set PORT to another number, then open that address. Ctrl+C stops the local server. All assets are in `public/`. Vercel: import the repository, use Other/static as the framework, no build/install command, output directory `public` (included config).
+
+## Exercise design and evidence
+
+The official [DRDO product description][1], [DRDO technical brochure][2], and [2025 Technology Focus overview, page 6][3] describe the broad cognitive, psychomotor and concurrent-task abilities assessed. They do not supply usable item-level official scoring, test forms, thresholds or validation distributions. Our original drills therefore use general skills, not an asserted official battery or reproduction. [PIB's historical release][4] provides background on CPSS replacing PABT; [IAF AFSB guidance][5] and [UPSC CDS notification, p.19][6] describe the once-only rule for the official flying aptitude test, not these unrestricted educational drills.
+
+| Module | Original design and rationale | Evidence/limits |
+|---|---|---|
+| Instrument literacy | Original heading, indicated airspeed, pressure altitude, vertical speed and attitude diagrams with explanations. Understand displayed quantities, not flight operations. | [FAA Pilot's Handbook of Aeronautical Knowledge][7] for civil terminology and instrument interpretation. [DefenceXP][10] is background only, not authoritative for gauge units. |
+| Spatial reasoning | Clockwise rotations, marked-square orientation, and relative compass directions; no borrowed questions. | Broad cognitive domain [1–3]; generic spatial aptitude as discussed in [8–9]. |
+| Numerical reasoning | Randomized arithmetic, ratios, and arithmetic progressions. | Broad reasoning domain [1–3]; original practice questions without claims of official content. |
+| Visual memory | Memorize a randomized symbol sequence, then recognize it. | Broad cognitive domain [1–3]; [9] general aviation aptitude research, not CPSS validation. |
+| Color interference | Identify ink color vs mismatched printed word. | Generic attention/interference exercise inspired by broad cognitive domain [1–3]; it depends on color perception, not a color-vision test. |
+| Size and time estimation | Compare lengths and estimate an unlabelled visual interval. | General visual/numerical estimation; not an official-format claim [1–3]. |
+| Reaction and vigilance | Random delay and GO signal, recording hit, missed response or early response. | Broad psychomotor domain [1–3]; not a calibrated hardware or clinical reaction test. |
+| Pursuit tracking | Follow a smooth abstract target with pointer or keyboard on a normalized canvas. | Broad psychomotor domain [1–3]; original path and interface, no flight simulation. |
+| Divided attention | Same abstract tracking plus separate intermittent cue responses, with independent measures. | Concurrent-task domain [1–3]. [8–9] contextual validity literature, not validation of this implementation. |
+
+Difficulty changes number of quiz items, timed question limit, memory exposure and tracking target speed. Different modules use different difficulty parameters. Practice quiz mode reveals immediate feedback; timed quiz mode limits response time, then reviews after completion. Reaction and tracking modes use different durations/windows; scores are for practice within the same configuration only.
+
+## Metrics and limitations
+
+- Quiz accuracy = correct / all completed or timed-out items × 100. Median correct response time uses only correct items and excludes memorization/interval presentation.
+- Reaction: one hit, miss, or false start per trial. Median response time uses successful hits only. No results are weighted into a composite score.
+- Tracking: each sample computes Euclidean cursor-target distance in normalized x/y coordinates, divided by √2; displayed mean error is ×100 (% of maximum normalized diagonal distance). It is not in pixels, degrees or physical distance. Lower is better. Samples occur approximately every 50 ms, subject to frame scheduling.
+- Divided attention: same tracking metric plus cue hits, cue misses, false presses and median hit response in ms. The metrics are not combined.
+- Browser clocks, display refresh, background tabs, touch/mouse hardware, input latency and viewport aspect ratio affect results. Compare only the same module, difficulty, mode, control type, device and environment; no clinical calibration or official interpretation is warranted.
+- No backend, logins, synced accounts or analytics. Local browser storage retains up to 200 completed records; export JSON to preserve a copy. Clearing browsing data removes history. No data is uploaded. Different origins (localhost and Vercel) store data separately.
+- This is a practice tool, not a substitute for official guidance. No claim of item equivalence, prediction, normative rank or official accuracy can be made.
+
+## Source review
+
+Official sources are preferred; independent candidate guides are secondary context. Coaching [Centurion][11] and [DefenceXP][10] give unverified and sometimes inconsistent timing/count claims, which were **not** implemented as official rules. [Wikipedia][12] is secondary historical context only. [Pilot's Compass][13] expressly describes independent practice rather than a verified official test. [Illustrative YouTube video][14] is contextual only: no questions, interface or audiovisual content was copied. General peer-reviewed aptitude studies [8–9] motivate skill practice but do not establish CPSS validity or scoring, nor this app's validation.
+
+See [SOURCE_REVIEW.md](SOURCE_REVIEW.md) for the extended source-by-source review.
+
+References (reviewed as part of the December 28, 2026 project; external sources may change):
+
+[1]: https://drdo.gov.in/drdo/en/offerings/products/computerized-pilot-selection-system-cpss
+[2]: https://www.drdo.gov.in/drdo/sites/default/files/inline-files/CPSS.pdf
+[3]: https://www.drdo.gov.in/drdo/sites/default/files/technology-focus-documrnt/TF_MarApr2025.pdf#page=6
+[4]: https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=112177
+[5]: https://careerairforce.gov.in/air-force-selection-board-afsb-testing
+[6]: https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf#page=19
+[7]: https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak
+[8]: https://pubmed.ncbi.nlm.nih.gov/11539171/
+[9]: https://doi.org/10.1111/ijsa.12258
+[10]: https://www.defencexp.com/explained-all-about-iaf-cpss-test-how-to-practice/
+[11]: https://www.centuriondefenceacademy.com/ssb-coaching/cpss-coaching/
+[12]: https://en.wikipedia.org/wiki/Computerised_Pilot_Selection_System
+[13]: https://thepilotscompass.com/blog/cpss-test-computerised-pilot-selection-system
+[14]: https://www.youtube.com/watch?v=zgZAEJEwlok
