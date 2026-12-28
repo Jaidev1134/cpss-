@@ -65,3 +65,31 @@ References (reviewed as part of the December 28, 2026 project; external sources 
 [12]: https://en.wikipedia.org/wiki/Computerised_Pilot_Selection_System
 [13]: https://thepilotscompass.com/blog/cpss-test-computerised-pilot-selection-system
 [14]: https://www.youtube.com/watch?v=zgZAEJEwlok
+
+## Additional SSB cognitive practice
+
+The separate SSB tab contains five structured drills (prime/vowel cancellation, 3 passage sets, serial subtraction), plus four quick games (selective response, visual N-back, recall grid, auditory N-back). Inspired by [FaujiPrep's public exercise inventory](https://faujiprep.app/practice/cognitive-tests.html) and [public repository](https://github.com/ravilpatel/FaujiPrep); no explicit reuse license was located, so question banks, passages, code, visual stimuli and synthetic non-musical tones are independent. Every activity links to the original public reference exercise. The exercises are playable within this app; the reference links are optional. No official SSB/CPSS/OPAM equivalence, validity or pass prediction is claimed.
+
+| Exercise | Practice configuration |
+|---|---|
+| Cancellation | 48 cells each for prime numbers and vowels; 60 seconds per grid. |
+| Passage comprehension | Three original sets; 110 seconds of reading and seven questions per set at 25 seconds each. |
+| Serial subtraction | Three sequences of ten answers, 60 seconds each. |
+| Selective response | 30 trials with two response classes and distractors; respond only when the displayed rule matches. |
+| Visual N-back | 32 trials, selectable 1/2/3-back; first N setup items not scored. |
+| Auditory N-back | 30 trials, selectable 1/2/3-back; original synthesized tones. |
+| Grid recall | Three levels (3×3, 4×4, 5×5) with 3, 5 and 8 marked cells. |
+
+The observed public game formats informed the exercise mechanics, not official timing or scoring. Practice metrics include hits, misses, false selections/alarms, correct rejections, and median correct response time where relevant. Quiz and subtraction accuracy are separate. All activities share the existing local browser history and JSON export; records identify the SSB section. No private data is sent to a server.
+
+References (public pages inspected December 28, 2026):
+- [Cancellation](https://faujiprep.app/practice/Sustained/cancellation-drills-1.html)
+- [Passage 1](https://faujiprep.app/practice/Sustained/passage-comprehension-1.html), [2](https://faujiprep.app/practice/Sustained/passage-comprehension-2.html), [3](https://faujiprep.app/practice/Sustained/passage-comprehension-3.html)
+- [Serial subtraction](https://faujiprep.app/practice/Sustained/serial-subtraction-1.html)
+- [Selective response](https://faujiprep.app/practice/Sustained/attention-detail/), [Visual N-back](https://faujiprep.app/practice/Sustained/n-back/), [Grid recall](https://faujiprep.app/practice/Sustained/visual-pattern/), [Auditory N-back](https://faujiprep.app/practice/Sustained/audio-detail/)
+
+The eight categories labelled "Coming Soon" on the reference site are not represented as available reference tests. Vocabulary sets are intentionally excluded to prioritize overlapping cognitive skills.
+
+## Practice evaluation
+
+Every result displays an explanation of the recorded metrics, previous and personal-best values from matching module, level, mode, input and section, and actionable advice tied to errors and speed/accuracy trade-offs. The initial 80% review-versus-repeat branch is a disclosed practice heuristic, not an established norm or cutoff. Comparison does not identify the physical device automatically; repeat under the same conditions. Faster responses alone do not indicate improvement if accuracy falls. This system is independent and cannot predict official selection results.
