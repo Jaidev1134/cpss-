@@ -66,29 +66,22 @@ References (reviewed as part of the December 28, 2026 project; external sources 
 [13]: https://thepilotscompass.com/blog/cpss-test-computerised-pilot-selection-system
 [14]: https://www.youtube.com/watch?v=zgZAEJEwlok
 
-## Additional SSB cognitive practice
+## Additional SSB cognitive practice (local preview)
 
-The separate SSB tab contains five structured drills (prime/vowel cancellation, 3 passage sets, serial subtraction), plus four quick games (selective response, visual N-back, recall grid, auditory N-back). Inspired by [FaujiPrep's public exercise inventory](https://faujiprep.app/practice/cognitive-tests.html) and [public repository](https://github.com/ravilpatel/FaujiPrep); no explicit reuse license was located, so question banks, passages, code, visual stimuli and synthetic non-musical tones are independent. Every activity links to the original public reference exercise. The exercises are playable within this app; the reference links are optional. No official SSB/CPSS/OPAM equivalence, validity or pass prediction is claimed.
+The requested Sustained section includes ten activities. The public [FaujiPrep practice page](https://faujiprep.app/practice/cognitive-tests.html) and [reference repository](https://github.com/ravilpatel/FaujiPrep) were audited for exact session structure. The reference repo was cloned separately for inspection; its unlicensed source code, fixed passages and audio files are not redistributed here. The three passage sets are independently authored and fixed across repeated attempts. Numerical and shape stimuli, patterns and tones are original or generated.
 
-| Exercise | Practice configuration |
+| Exercise | Test / practice configuration |
 |---|---|
-| Cancellation | 48 cells each for prime numbers and vowels; 60 seconds per grid. |
-| Passage comprehension | Three original sets; 110 seconds of reading and seven questions per set at 25 seconds each. |
-| Serial subtraction | Three sequences of ten answers, 60 seconds each. |
-| Selective response | 30 trials with two response classes and distractors; respond only when the displayed rule matches. |
-| Visual N-back | 32 trials, selectable 1/2/3-back; first N setup items not scored. |
-| Auditory N-back | 30 trials, selectable 1/2/3-back; original synthesized tones. |
-| Grid recall | Three levels (3×3, 4×4, 5×5) with 3, 5 and 8 marked cells. |
+| [Attention to Detail](https://faujiprep.app/practice/Sustained/attention-detail/) | 30 / 10 randomized stimuli. F: red border, blue fill; J: blue border, red fill; otherwise no response. Inter-stimulus delay 800–2500ms, visible 700–1500ms. No live correctness feedback. |
+| [Numerical Count](https://faujiprep.app/practice/Sustained/numerical-count/) | 24 / 10 random rounds, count 4–6 repetitions of a digit. 800–2200ms gap; 700–1400ms visible. |
+| [Shape Reflex](https://faujiprep.app/practice/Sustained/shape-reflex/) | 28 / 10 random rounds, F for circle and J for square. 800–2300ms gap; 700–1300ms visible. |
+| [Cancellation](https://faujiprep.app/practice/Sustained/cancellation-drills-1.html) | Independent 10×10 prime (2,3,5,7 from digits 1–9) and vowel grids. Random generation; start, check, reset, new grid and independent count-up timers. |
+| [Passage 1](https://faujiprep.app/practice/Sustained/passage-comprehension-1.html), [2](https://faujiprep.app/practice/Sustained/passage-comprehension-2.html), [3](https://faujiprep.app/practice/Sustained/passage-comprehension-3.html) | Each has fixed original passage and seven fixed questions, 110 seconds reading and 25 seconds per question. |
+| [Serial subtraction](https://faujiprep.app/practice/Sustained/serial-subtraction-1.html) | Three fixed start/step pairs; enter ten values comma-separated, check separately, no artificial time limit. |
+| [Auditory 2-back](https://faujiprep.app/practice/Sustained/audio-detail/) | 30 / 12 randomized tone stimuli, F on 2-back match, two warm-up stimuli, five original synthetic tones; 900–2300ms gap, 800–1400ms visibility, additional 1250ms gap. |
+| [Visual pattern recall](https://faujiprep.app/practice/Sustained/visual-pattern/) | Both modes progress through 3 easy (4×4, 5–7 marked cells, 2000ms), 4 medium (5×5, 8–11, 2500ms), and 5 hard rounds (6×6, 12–15, 3200ms). One combined result after all 12. |
 
-The observed public game formats informed the exercise mechanics, not official timing or scoring. Practice metrics include hits, misses, false selections/alarms, correct rejections, and median correct response time where relevant. Quiz and subtraction accuracy are separate. All activities share the existing local browser history and JSON export; records identify the SSB section. No private data is sent to a server.
-
-References (public pages inspected December 28, 2026):
-- [Cancellation](https://faujiprep.app/practice/Sustained/cancellation-drills-1.html)
-- [Passage 1](https://faujiprep.app/practice/Sustained/passage-comprehension-1.html), [2](https://faujiprep.app/practice/Sustained/passage-comprehension-2.html), [3](https://faujiprep.app/practice/Sustained/passage-comprehension-3.html)
-- [Serial subtraction](https://faujiprep.app/practice/Sustained/serial-subtraction-1.html)
-- [Selective response](https://faujiprep.app/practice/Sustained/attention-detail/), [Visual N-back](https://faujiprep.app/practice/Sustained/n-back/), [Grid recall](https://faujiprep.app/practice/Sustained/visual-pattern/), [Auditory N-back](https://faujiprep.app/practice/Sustained/audio-detail/)
-
-The eight categories labelled "Coming Soon" on the reference site are not represented as available reference tests. Vocabulary sets are intentionally excluded to prioritize overlapping cognitive skills.
+No linguistic ability tests or standalone visual N-back have been added to this reference section. Exercise counts and timing are based on the public reference workflow, not verified official selection assessment specifications. New sustained-protocol records are separate from earlier practice configurations for comparison. Shared history and existing CPSS activities otherwise remain intact.
 
 ## Practice evaluation
 
