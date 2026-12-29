@@ -2,12 +2,12 @@ import {rngInt,shuffle,choices} from './engine.js';
 
 // Original general cognitive exercises; practice settings, not official test formats or norms.
 export const cognitiveModules=[
- {id:'space-perception',name:'Space Perception',description:'Judge relative positions on a symbol grid.',limits:[8,6,4]},
+ {id:'space-perception',name:'Space Perception',description:'Judge relative positions on a symbol grid.',limits:[5,4,3]},
  {id:'visualisation',name:'Visualisation',description:'Mentally rotate asymmetric patterns.',limits:[10,7,5]},
  {id:'form-perception',name:'Form Perception',description:'Identify exact shape matches among near-matches.',limits:[8,5,3]},
  {id:'perceptual-speed',name:'Perceptual Speed',description:'Compare symbol strings rapidly.',limits:[3,2,1.5]},
  {id:'map-memory',name:'Map Memory',description:'Remember landmarks on an abstract neighbourhood grid.',limits:[7,5,4]},
- {id:'working-memory',name:'Working Memory',description:'Remember a digit sequence and reverse it.',limits:[8,6,4]},
+ {id:'working-memory',name:'Working Memory',description:'Remember a character sequence and reverse it.',limits:[8,6,4]},
  {id:'selection-attention',name:'Selective Attention',description:'Report the centre arrow while ignoring distractors.',limits:[2.5,1.8,1.2]},
  {id:'auditory-discrimination',name:'Auditory Discrimination',description:'Distinguish two simple tones by pitch.',limits:[3,2,1.5]}
 ];
@@ -31,13 +31,18 @@ function patternVariants(n,d,rng){
  }
  return range(4).map(t=>rotate([0,1,2,4,8,9],n,t));
 }
-export function generateCognitive(id,level,rng=Math.random){
+export function spaceQuestionOrder(count,rng=Math.random){return shuffle(Array.from({length:count},(_,i)=>i%2===0),rng)}
+export function generateCognitive(id,level,rng=Math.random,reverseSpace){
  const {d,observeMs}=drillConfig(id,level,'timed');
  if(id==='space-perception'){
-  const n=5,origin=12;
+  const n=5;
   const dirs=[['North',-1,0],['East',0,1],['South',1,0],['West',0,-1],['North-east',-1,1],['South-east',1,1],['South-west',1,-1],['North-west',-1,-1]];
-  let set=d===0?dirs.slice(0,4):dirs, [answer,dr,dc]=pick(set,rng),dist=rngInt(1,2,rng),target=origin+dist*(dr*n+dc);
-  return q('Which direction is B from A?',answer,choices(answer,set.map(x=>x[0]),rng),'B is '+answer+' of A.',{figure:grid(n,{[origin]:'A',[target]:'B'})});
+  const set=d===0?dirs.slice(0,4):dirs, [,dr,dc]=pick(set,rng),dist=rngInt(1,2,rng);
+  const validOrigins=range(n*n).filter(i=>{const r=Math.floor(i/n)+dr*dist,c=i%n+dc*dist;return r>=0&&r<n&&c>=0&&c<n});
+  const origin=pick(validOrigins,rng),target=origin+dist*(dr*n+dc);
+  const reversed=reverseSpace??(rng()<.5),asked=reversed?'A':'B',anchor=reversed?'B':'A',sign=reversed?-1:1;
+  const answer=dirs.find(([,r,c])=>r===dr*sign&&c===dc*sign)[0];
+  return q('Which direction is '+asked+' from '+anchor+'?',answer,choices(answer,set.map(x=>x[0]),rng),asked+' is '+answer+' of '+anchor+'.',{figure:grid(n,{[origin]:'A',[target]:'B'})});
  }
  if(id==='visualisation'){
   const n=4,rots=patternVariants(n,d,rng),turns=d===0?1:rngInt(1,3,rng),answer=key(rots[turns]);
@@ -61,13 +66,18 @@ export function generateCognitive(id,level,rng=Math.random){
   return q('Which landmark was at row '+(Math.floor(cell/n)+1)+', column '+(cell%n+1)+'?',answer,choices(answer,labels,rng),'The landmark there was '+answer+'.',{memoryFigure:grid(n,cells),observeMs});
  }
  if(id==='working-memory'){
-  const n=[3,4,5][d],digits=shuffle(range(10),rng).slice(0,n),rev=[...digits].reverse(),answer=rev.join(' ');
+  const poolDigits=[...'0123456789'],letters=[...'ABCDEFGHJKLMNPQRSTUVWXYZ'],symbols=[...'@#%&$!?+'];
+  const categories=d===0?[poolDigits]:d===1?[poolDigits,letters]:[poolDigits,letters,symbols];
+  const n=d===0?rngInt(3,4,rng):d===1?rngInt(4,5,rng):rngInt(5,6,rng);
+  const required=categories.map(pool=>pick(pool,rng));
+  const fillers=shuffle(categories.flat().filter(x=>!required.includes(x)),rng).slice(0,n-required.length);
+  const sequence=shuffle(required.concat(fillers),rng),rev=[...sequence].reverse(),answer=rev.join(' ');
   const alternatives=[];for(let i=0;i<n-1;i++){let a=[...rev];[a[i],a[i+1]]=[a[i+1],a[i]];alternatives.push(a.join(' '))}
-  alternatives.push(digits.join(' '),[...rev.slice(1),rev[0]].join(' '));
-  return q('Select the sequence in reverse order.',answer,choices(answer,alternatives,rng),'Read the remembered sequence from last digit to first.',{memoryText:digits.join(' '),observeMs});
+  alternatives.push(sequence.join(' '),[...rev.slice(1),rev[0]].join(' '));
+  return q('Select the sequence in reverse order.',answer,choices(answer,alternatives,rng),'Read the remembered sequence from last character to first.',{memoryText:sequence.join(' '),observeMs});
  }
  if(id==='selection-attention'){
-  const centre=rng()<.5?'←':'→',opposite=centre==='←'?'→':'←',n=[5,7,9][d],flank=range(n).map((_,i)=>i===(n-1)/2?centre:rng()<.25?centre:opposite);
+  const centre=rng()<.5?'←':'→',opposite=centre==='←'?'→':'←',n=d===2?pick([5,7,9],rng):[5,7][d],flank=range(n).map((_,i)=>i===(n-1)/2?centre:rng()<.25?centre:opposite);
   return q('Which way does the centre arrow point?',centre==='←'?'Left':'Right',['Left','Right'],'Ignore the surrounding arrows; the middle arrow points '+(centre==='←'?'left':'right')+'.',{text:flank.join(' ')});
  }
  if(id==='auditory-discrimination'){

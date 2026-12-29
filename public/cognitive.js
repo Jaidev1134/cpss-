@@ -1,4 +1,4 @@
-import {cognitiveModules,drillConfig,generateCognitive} from './cognitive-engine.js';
+import {cognitiveModules,drillConfig,generateCognitive,spaceQuestionOrder} from './cognitive-engine.js';
 import {quizScore,responseBeforeDeadline} from './engine.js';
 import {evaluationHTML} from './evaluation.js';
 export {cognitiveModules};
@@ -21,8 +21,8 @@ export function createCognitive({view,navigate,setCleanup,save,renderHistory,rea
   };
  }
  function play(m,level,mode,audio){
-  const c=drillConfig(m.id,level,mode),timed=mode==='timed',entries=[],review=[];let index=0,closed=false,timer,tick,answer=null,input=null,binary=false;
-  view.innerHTML='<section class="panel"><div class="bar"><button class="secondary" id="cg-exit">Exit</button><span>'+esc(m.name)+' · '+level+'</span></div><div id="cg-area"></div></section>';
+  const c=drillConfig(m.id,level,mode),timed=mode==='timed',entries=[],review=[],spaceOrder=m.id==='space-perception'?spaceQuestionOrder(c.count):[];let index=0,closed=false,timer,tick,answer=null,input=null,binary=false;
+  view.innerHTML='<section class="panel exercise-panel"><div class="bar exercise-top"><button class="secondary" id="cg-exit">Exit</button><span>'+esc(m.name)+' · '+level+'</span></div><div id="cg-area"></div></section>';
   const area=view.querySelector('#cg-area');
   function clear(){clearTimeout(timer);clearInterval(tick);answer=null}
   function key(e){if(!answer||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;let i=/^[1-4]$/.test(e.key)?Number(e.key)-1:binary&&e.key.toLowerCase()==='f'?0:binary&&e.key.toLowerCase()==='j'?1:-1;if(i>=0){e.preventDefault();answer(i,'keyboard')}}
@@ -30,15 +30,15 @@ export function createCognitive({view,navigate,setCleanup,save,renderHistory,rea
   function cleanup(){closed=true;clear();document.removeEventListener('keydown',key);if(audio)audio.close().catch(()=>{})}
   setCleanup(cleanup);
   view.querySelector('#cg-exit').onclick=()=>{if(confirm('Leave this unfinished exercise?'))navigate(()=>setup(m))};
-  function finish(){cleanup();setCleanup(()=>{});const score=quizScore(entries),record={module:m.id,section:'ssb',protocol:'cognitive-v1',level,mode,input:input||'no response',time:new Date().toISOString(),score},past=read(),stored=save(record);
+  function finish(){cleanup();setCleanup(()=>{});const score=quizScore(entries),record={module:m.id,section:'ssb',protocol:'cognitive-v3-compact',level,mode,input:input||'no response',time:new Date().toISOString(),score},past=read(),stored=save(record);
    view.innerHTML='<section class="panel"><div class="eyebrow">Session complete</div><h1>'+esc(m.name)+'</h1><p>'+level+' · '+mode+' · '+(stored?'Saved on this browser.':'Storage unavailable.')+'</p><div class="metrics">'+[['Attempts',score.attempted],['Correct',score.correct],['Accuracy',score.accuracy+'%'],['Misses',score.misses],['Median correct response',score.medianMs===null?'—':Math.round(score.medianMs)+' ms']].map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join('')+'</div>'+evaluationHTML(record,past)+'<h2>Answer review</h2>'+review.map(x=>'<div class="feedback">'+x+'</div>').join('')+'<div class="toolbar"><button class="primary" id="cg-again">Practice again</button><button class="secondary" id="cg-return">Back to SSB practice</button><button class="secondary" id="cg-history">History</button></div></section>';
    view.querySelector('#cg-again').onclick=()=>navigate(()=>setup(m));view.querySelector('#cg-return').onclick=()=>navigate(returnMenu);view.querySelector('#cg-history').onclick=()=>navigate(renderHistory);window.scrollTo(0,0);
   }
   function next(){clear();if(closed)return;if(index===c.count){finish();return}
-   const q=generateCognitive(m.id,level);binary=q.options.length===2;const header='<div class="bar"><span>Round '+(index+1)+' / '+c.count+'</span><strong class="cg-clock"></strong></div><div class="progress"><i style="width:'+index/c.count*100+'%"></i></div>';
+   const q=generateCognitive(m.id,level,Math.random,spaceOrder[index]);binary=q.options.length===2;const header='<div class="bar"><span>Round '+(index+1)+' / '+c.count+'</span><strong class="cg-clock"></strong></div><div class="progress"><i style="width:'+index/c.count*100+'%"></i></div>';
    const optionHTML=o=>q.patternOptions?figures(q.n,o.split(',').map(Number),true):esc(o);
    function present(){
-    if(closed)return;area.innerHTML=header+'<h2>'+esc(q.prompt)+'</h2>'+(q.figure?fig(q.figure):'')+(q.text?'<div class="cg-stimulus">'+esc(q.text)+'</div>':'')+'<div class="choices">'+q.options.map((o,i)=>'<button class="choice cg-option" data-cg="'+i+'" aria-label="Option '+(i+1)+(q.patternOptions?'':': '+esc(o))+'"><span class="small">'+(i+1)+(q.options.length===2?(i===0?' / F':' / J'):'')+'</span> '+optionHTML(o)+'</button>').join('')+'</div><div class="cg-feedback"></div>';
+    if(closed)return;area.innerHTML=header+'<h2>'+esc(q.prompt)+'</h2>'+'<div class="cg-question-layout'+(q.figure?' has-figure':'')+'">'+(q.figure?'<div class="cg-figure-wrap">'+fig(q.figure)+'</div>':'')+(q.text?'<div class="cg-stimulus">'+esc(q.text)+'</div>':'')+'<div class="choices'+(q.patternOptions?' pattern-choices':'')+'">'+q.options.map((o,i)=>'<button class="choice cg-option" data-cg="'+i+'" aria-label="Option '+(i+1)+(q.patternOptions?'':': '+esc(o))+'"><span class="small">'+(i+1)+(q.options.length===2?(i===0?' / F':' / J'):'')+'</span> '+optionHTML(o)+'</button>').join('')+'</div></div><div class="cg-feedback"></div>';
     let done=false,started=performance.now();const buttons=area.querySelectorAll('[data-cg]'),clock=area.querySelector('.cg-clock');
     function commit(i,kind){
      if(closed||done||i>=q.options.length)return;const elapsed=performance.now()-started;
@@ -56,7 +56,7 @@ export function createCognitive({view,navigate,setCleanup,save,renderHistory,rea
     buttons.forEach(b=>b.onclick=e=>commit(Number(b.dataset.cg),e.detail===0?'keyboard':e.pointerType||'pointer'));
     if(timed){const update=()=>{let left=Math.max(0,c.limitMs-(performance.now()-started));clock.textContent=(left/1000).toFixed(1)+'s';if(left<=0)commit(-1)};tick=setInterval(update,50);timer=setTimeout(()=>commit(-1),c.limitMs);update()}
    }
-   if(q.memoryFigure||q.memoryText){area.innerHTML=header+'<h2>Memorize this</h2>'+(q.memoryFigure?fig(q.memoryFigure):'<div class="cg-stimulus">'+esc(q.memoryText)+'</div>')+'<p>It disappears automatically.</p>';timer=setTimeout(present,q.observeMs)}
+   if(q.memoryFigure||q.memoryText){const manual=m.id==='map-memory'&&!timed;area.innerHTML=header+'<h2>Memorize this</h2>'+(q.memoryFigure?'<div class="cg-map">'+fig(q.memoryFigure)+'</div>':'<div class="cg-stimulus">'+esc(q.memoryText)+'</div>')+(manual?'<p>Study the map as long as you need.</p><button class="primary" id="cg-ready">Ready · Show question</button>':'<p>It disappears automatically.</p>');if(manual)area.querySelector('#cg-ready').onclick=present;else timer=setTimeout(present,q.observeMs)}
    else if(q.tones){area.innerHTML=header+'<h2>Listen to both tones…</h2><p>Answer after the second tone.</p>';try{const t=audio.currentTime+.05;q.tones.forEach((hz,i)=>{const osc=audio.createOscillator(),gain=audio.createGain(),start=t+i*.5;osc.frequency.value=hz;gain.gain.setValueAtTime(.001,start);gain.gain.exponentialRampToValueAtTime(.09,start+.025);gain.gain.exponentialRampToValueAtTime(.001,start+.28);osc.connect(gain).connect(audio.destination);osc.start(start);osc.stop(start+.3)});timer=setTimeout(present,900)}catch{area.innerHTML='<p>Audio playback failed. Exit and try again.</p>'}}
    else present();
   }

@@ -33,7 +33,7 @@ export function evaluate(record,history=[]){const s=record.score||{},matching=hi
  'form-perception':'Scan the same row or column in each option; a single moved cell makes it different.',
  'perceptual-speed':'Compare short groups of symbols from left to right. Increase speed only when mistakes stay low.',
  'map-memory':'Divide the abstract grid into regions and associate each landmark with its location.',
- 'working-memory':'Group digits in small chunks and reverse the chunks in the correct order.',
+ 'working-memory':'Group characters in short chunks and reverse the sequence from last character to first.',
  'selection-attention':'Fix your attention on the centre arrow; ignore the directions of neighbouring arrows.',
  'auditory-discrimination':'Listen to pitch rather than loudness; use a comfortable volume and the same headphones or speakers.'
  };if(cognitiveAdvice[record.module])advice.push(cognitiveAdvice[record.module]);
