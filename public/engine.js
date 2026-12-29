@@ -9,6 +9,21 @@ export const modules=[
 {id:'tracking',name:'Pursuit tracking',category:'Psychomotor',icon:'◎',description:'Keep a cursor close to a moving abstract target.',kind:'tracking'},
 {id:'dual',name:'Divided attention',category:'Attention',icon:'⊕',description:'Follow a target while responding to occasional cues; scores remain separate.',kind:'tracking'}];
 export const levels={easy:{questions:6,seconds:35,memory:4,speed:.65},medium:{questions:8,seconds:25,memory:3,speed:1},hard:{questions:10,seconds:18,memory:2,speed:1.4}};
+// Independent practice targets, intentionally not official test norms.
+const speedWindows={
+  instruments:[10,7,5],spatial:[10,7,5],numbers:[15,10,7],
+  memory:[6,4,3],color:[5,3,2],estimate:[8,5,3]
+};
+const levelIndex=l=>['easy','medium','hard'].indexOf(l);
+export function speedTiming(id,l){
+  const i=levelIndex(l);if(i<0)throw Error('Unknown level');
+  const quiz=speedWindows[id];
+  if(quiz)return {answerMs:quiz[i]*1000};
+  if(id==='reaction')return {answerMs:[1000,750,550][i]};
+  if(id==='tracking'||id==='dual')return {duration:30,speedMultiplier:[1.15,1.25,1.35][i],cueMs:[1100,850,650][i]};
+  throw Error('Unknown module');
+}
+export function responseBeforeDeadline(elapsedMs,limitMs){return Number.isFinite(elapsedMs)&&elapsedMs>=0&&elapsedMs<limitMs}
 export const colors=[['Red','#b91c1c'],['Blue','#1749ba'],['Green','#137047'],['Purple','#7834a0']];
 export function rngInt(min,max,rng=Math.random){return min+Math.floor(rng()*(max-min+1))}
 export function shuffle(a,rng=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=rngInt(0,i,rng);[a[i],a[j]]=[a[j],a[i]]}return a}

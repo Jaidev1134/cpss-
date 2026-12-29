@@ -14,3 +14,13 @@ test('reaction scores distinguish early and missed trials',()=>{assert.deepEqual
 test('normalized tracking error and target boundaries',()=>{assert.equal(normalizedError(0,0,0,0),0);assert.equal(normalizedError(0,0,1,1),1);assert.equal(trackingScore([]),null);assert.equal(trackingScore([0,.5,1]),50);for(let t=0;t<100;t+=.1){let {x,y}=targetAt(t,1.4);assert.ok(x>=0&&x<=1&&y>=0&&y<=1)}});
 test('choice builder rejects insufficient distractors',()=>assert.throws(()=>choices('1',['1','2','2'])));
 test('spatial variations and numeric ratios produce the expected question families',()=>{assert.match(generate('spatial','easy',rng,1).prompt,/face/);assert.equal(generate('spatial','hard',rng,2).visual.type,'marked');assert.match(generate('numbers','medium',rng,1).prompt,/A:B/);assert.match(generate('numbers','medium',rng,2).prompt,/next/)});
+import {speedTiming,responseBeforeDeadline} from '../public/engine.js';
+test('every CPSS module has a shorter task-appropriate timed challenge, ordered by difficulty',()=>{
+ for(const m of modules){
+  const windows=['easy','medium','hard'].map(l=>speedTiming(m.id,l));
+  if(m.kind==='quiz'||m.kind==='reaction'){
+   const ms=windows.map(x=>x.answerMs);assert.ok(ms[0]>ms[1]&&ms[1]>ms[2]);assert.ok(ms.every((x,i)=>x<levels[['easy','medium','hard'][i]].seconds*1000));
+  } else {assert.ok(windows.every(x=>x.duration===30&&x.speedMultiplier>1));assert.ok(windows[0].cueMs>windows[1].cueMs&&windows[1].cueMs>windows[2].cueMs)}
+ }
+});
+test('timed response at or after deadline is a miss even if browser timer is delayed',()=>{assert.equal(responseBeforeDeadline(749,750),true);assert.equal(responseBeforeDeadline(750,750),false);assert.equal(responseBeforeDeadline(900,750),false);assert.equal(responseBeforeDeadline(-1,750),false)});

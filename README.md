@@ -33,6 +33,24 @@ The official [DRDO product description][1], [DRDO technical brochure][2], and [2
 
 Difficulty changes number of quiz items, timed question limit, memory exposure and tracking target speed. Different modules use different difficulty parameters. Practice quiz mode reveals immediate feedback; timed quiz mode limits response time, then reviews after completion. Reaction and tracking modes use different durations/windows; scores are for practice within the same configuration only.
 
+## Timed challenge (CPSS-oriented exercises)
+
+Timed challenge is now the default on the nine original exercises; relaxed Practice remains available. These are deliberately chosen independent practice targets, **not official CPSS timing**. The deadlines start only when the question is shown, not while a memory or time-estimation stimulus is presented. First answer locks in, 1–4 keys or mouse/touch can be used, and expiry automatically records a miss and advances. No live correctness feedback in timed quizzes.
+
+| Exercise | Easy | Medium | Hard |
+|---|---:|---:|---:|
+| Instrument literacy | 10 s | 7 s | 5 s |
+| Spatial reasoning | 10 s | 7 s | 5 s |
+| Numerical reasoning | 15 s | 10 s | 7 s |
+| Visual memory (answer) | 6 s | 4 s | 3 s |
+| Color interference | 5 s | 3 s | 2 s |
+| Size and time estimation (answer) | 8 s | 5 s | 3 s |
+| Reaction and vigilance | 1000 ms | 750 ms | 550 ms |
+| Pursuit / divided attention | 30 s, target ×1.15 | 30 s, target ×1.25 | 30 s, target ×1.35 |
+| Divided attention cue | 1100 ms | 850 ms | 650 ms |
+
+Timed records use a new practice protocol so they cannot be compared directly with older, slower exercises. The ten SSB reference activities retain their existing session structure and timings, including count-up timers and self-submitted recall/serial-subtraction responses.
+
 ## Metrics and limitations
 
 - Quiz accuracy = correct / all completed or timed-out items × 100. Median correct response time uses only correct items and excludes memorization/interval presentation.
@@ -86,3 +104,23 @@ No linguistic ability tests or standalone visual N-back have been added to this 
 ## Practice evaluation
 
 Every result displays an explanation of the recorded metrics, previous and personal-best values from matching module, level, mode, input and section, and actionable advice tied to errors and speed/accuracy trade-offs. The initial 80% review-versus-repeat branch is a disclosed practice heuristic, not an established norm or cutoff. Comparison does not identify the physical device automatically; repeat under the same conditions. Faster responses alone do not indicate improvement if accuracy falls. This system is independent and cannot predict official selection results.
+
+
+## Additional cognitive skills (original timed practice)
+
+These eight new exercises are a separate group beneath the ten Sustained drills. FaujiPrep lists these categories as **coming soon**; no released implementation was available to clone. The following independently designed drills draw on established general cognitive task paradigms, not private assessment content.
+
+| Skill | Original activity and evidence | Per-response time: easy / medium / hard |
+|---|---|---|
+| Space perception | Relative position on an abstract grid; [visual cognition research](https://pubmed.ncbi.nlm.nih.gov/28734164/) | 8 / 6 / 4 s |
+| Visualisation | Rotated asymmetric cell patterns; [mental rotation research](https://pubmed.ncbi.nlm.nih.gov/28734164/) | 10 / 7 / 5 s |
+| Form perception | Exact match among one-cell differences; [NIH Toolbox visual reasoning](https://nihtoolbox.org/domain/executive-function/) | 8 / 5 / 3 s |
+| Perceptual speed | Same/different symbol strings; [NIH Toolbox pattern comparison](https://nihtoolbox.org/test/pattern-comparison-processing-speed/) | 3 / 2 / 1.5 s |
+| Map memory | Memorise an abstract neighbourhood landmark grid, then recall a cell; [Corsi block memory paradigm](https://www.psytoolkit.org/experiment-library/corsi.html) | 7 / 5 / 4 s |
+| Working memory | Recall a generated digit sequence backwards; [NIH Toolbox working memory](https://nihtoolbox.org/domain/working/) | 8 / 6 / 4 s |
+| Selective attention | Central arrow amid distracting arrows; [NIH Toolbox flanker description](https://nihtoolbox.org/test/flanker-inhibitory-control-and-attention-test-age-12/) | 2.5 / 1.8 / 1.2 s |
+| Auditory discrimination | Same/different pitch using original synthesized tones; [working memory and auditory discrimination research](https://pubmed.ncbi.nlm.nih.gov/30306828/) | 3 / 2 / 1.5 s |
+
+Each timed drill has 10, 12 or 15 rounds by difficulty (six in relaxed practice), automatic timeouts, answer review and shared local history. Keyboard number keys and mouse/touch work, with F/J for two-choice exercises. Stimulus presentation is separate from the answer timer. All time targets and scores are independent practice settings; no standardized, clinical or military selection threshold is asserted.
+
+Official context: [DRDO April 2023 newsletter, p.8](https://drdo.gov.in/drdo/sites/default/files/newsletter-document/NL_Apr2023.pdf#page=8) confirms a computerized cognitive battery comprising eight cognitive abilities was handed over to Army and Navy. [DRDO March–April 2025 Technology Focus, p.8](https://www.drdo.gov.in/drdo/sites/default/files/technology-focus-documrnt/TF_MarApr2025.pdf#page=8) describes audiovisual testing and standardized items, but does not publish actual forms or scoring norms. [UPSC's December 2026 NDA notification, p.58](https://egazette.gov.in/WriteReadData/2026/278759.pdf#page=58) continues to describe Stage I as OIR and PP&DT; the suggested CSSS/OPAM format should not be treated as universally implemented. OPAM is a separate personality-assessment concept, not these cognitive drills. [FaujiPrep category list](https://faujiprep.app/practice/cognitive-tests.html) is an independent reference, not official evidence.

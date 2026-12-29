@@ -27,6 +27,16 @@ export function evaluate(record,history=[]){const s=record.score||{},matching=hi
  if(record.module==='visual-nback'||record.module==='audio-nback')advice.push('Keep only the last N stimuli in mind and update the sequence after each new one.');
  if(record.module==='subtract')advice.push('Break subtraction into tens and units; check the running value after each step.');
  if(record.module?.startsWith('passage-'))advice.push('Organize the passage mentally by who, what, where, when and numbers rather than rereading randomly.');
+ const cognitiveAdvice={
+ 'space-perception':'Use the anchor as your origin, then check vertical and horizontal position separately.',
+ 'visualisation':'Track one distinctive corner or edge as the pattern turns, then verify the other cells.',
+ 'form-perception':'Scan the same row or column in each option; a single moved cell makes it different.',
+ 'perceptual-speed':'Compare short groups of symbols from left to right. Increase speed only when mistakes stay low.',
+ 'map-memory':'Divide the abstract grid into regions and associate each landmark with its location.',
+ 'working-memory':'Group digits in small chunks and reverse the chunks in the correct order.',
+ 'selection-attention':'Fix your attention on the centre arrow; ignore the directions of neighbouring arrows.',
+ 'auditory-discrimination':'Listen to pitch rather than loudness; use a comfortable volume and the same headphones or speakers.'
+ };if(cognitiveAdvice[record.module])advice.push(cognitiveAdvice[record.module]);
  if(record.module==='cancellation')advice.push('Scan the grid row by row in one direction, checking each symbol once.');
  if(!advice.length)advice.push('Repeat the same exercise under the same settings to establish a stable baseline, then consider increasing difficulty.');
  return {metrics,comparableCount:matching.length,advice};}
