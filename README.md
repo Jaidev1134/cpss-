@@ -128,3 +128,24 @@ Official context: [DRDO April 2023 newsletter, p.8](https://drdo.gov.in/drdo/sit
 ### December 29 feedback refinement
 
 Active question views use compact responsive patterns, two-column choices, and compact controls. Cancellation grids and subtraction sequences appear one at a time without changing the two-grid or three-sequence scoring/session structure. Practice answer deadlines are removed; reflex practice uses manual advancement, passage practice allows self-paced reading and responses, and CPSS reaction practice leaves GO on screen until answered. The timed reflex cue and memory exposure windows, timed passage limits, and actual question counts remain unchanged. Map Memory practice can show the map indefinitely until **Ready · Show question**; its timed exposure is unchanged. The compact layouts and changed practice protocols keep old records intact while evaluating new sessions against the new protocol, so reduced scrolling cannot distort earlier comparisons. Compact views are designed for commonly sized desktop and phone screens; the long passage can scroll in its own reading area and tiny screens may still require scrolling rather than making text unreadable.
+
+
+## Extended aptitude practice (11 additional exercises)
+
+The four user-supplied illustrated/handwritten format notes are **unverified**, not official test specifications. The extension uses independent, procedurally generated questions and original diagrams, never copied official forms. It is available under SSB practice → Extended aptitude practice. Existing 27 exercises remain; total 38. No personality questionnaire or profiling is included.
+
+| Exercise | Timed challenge (configurable practice settings) |
+|---|---|
+| Paper Folding | 40 items, 30s each by default; 1–3 folds, punched-paper result, four options. |
+| Figure Classification | 40 items, 30s each; three figures share a property, one differs. |
+| Rapid Visual Matching | 40 items, 3s each; five visual options. |
+| English Aptitude | 60 grammar and usage items, 20s each; independent prompts, not a vocabulary bank. |
+| Route & Distance | 8 maps × 10 questions, 90s per map; shortest route, distance and detours. |
+| Alphabet Mapping | 3 maps × 10 route questions, 60s per question by default; 26 lettered entrances, nine numbered huts, blocked roads and a unique open route. |
+| Picture & Word Memory | 20 picture exposures (two per four-second word), letter counts, then yes/no picture and word recognition. |
+| Cue–Target Letters | 60-letter stream, 1s per stimulus by default; respond only to target immediately after the cue. |
+| Target Letter Vigilance | 10-minute stream, 1s default stimulus interval; target hits, misses and false responses. |
+| Figure Formation | 24 items, 8s each; determine which piece is not used in the original target assembly. |
+| Auditory Word Recall | 18 rounds, 8s response target; hear four words and identify three among twelve. Uses browser speech synthesis (voice availability varies). |
+
+Relaxed practice offers short sessions without answer deadlines. Letter streams have manual advancement, and picture presentation uses a manual second-picture button. Challenge timings are editable; the notes differ on some timings, so these are disclosed defaults for independent practice. All results are local practice metrics, never a selection score. Keyboard and pointer/touch controls are available.
