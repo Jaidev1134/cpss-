@@ -146,6 +146,6 @@ The four user-supplied illustrated/handwritten format notes are **unverified**, 
 | Cue–Target Letters | 60-letter stream, 1s per stimulus by default; respond only to target immediately after the cue. |
 | Target Letter Vigilance | 10-minute stream, 1s default stimulus interval; target hits, misses and false responses. |
 | Figure Formation | 24 items, 8s each; determine which piece is not used in the original target assembly. |
-| Auditory Word Recall | 18 rounds, 8s response target; hear four words and identify three among twelve. Uses browser speech synthesis (voice availability varies). |
+| Auditory Word Recall | 18 rounds, 8s response target; hear four words and identify three among twelve. Uses original bundled synthesized MP3 word clips, independent of installed browser voices. |
 
 Relaxed practice offers short sessions without answer deadlines. Letter streams have manual advancement, and picture presentation uses a manual second-picture button. Challenge timings are editable; the notes differ on some timings, so these are disclosed defaults for independent practice. All results are local practice metrics, never a selection score. Keyboard and pointer/touch controls are available.

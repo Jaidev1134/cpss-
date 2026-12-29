@@ -1,6 +1,7 @@
+import {wordAudio} from '../public/word-audio.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {extraModules,question,fold,routeSet,pictureSession,auditory,letters,english,alphabetMapSet,formation} from '../public/extra-engine.js';
+import {extraModules,question,fold,routeSet,pictureSession,auditory,letters,english,alphabetMapSet,formation,wordBank} from '../public/extra-engine.js';
 test('eleven fresh modules, no personality test',()=>{assert.equal(extraModules.length,11);assert.equal(new Set(extraModules.map(m=>m.id)).size,11);assert.ok(!extraModules.some(m=>m.name.toLowerCase().includes("personality")));assert.ok(extraModules.every(m=>m.count>0&&m.seconds>0))});
 test('visual and verbal question choice invariants',()=>{for(let i=0;i<200;i++)for(const id of ['folding','classification','rapid-match','english','route','formation']){const q=question(id,Math.random,i%120);assert.ok(q.options.includes(q.answer));assert.equal(new Set(q.options).size,q.options.length);assert.equal(q.options.length,id==='rapid-match'?5:4)}});
 test('paper folding creates 2^folds unique holes within the paper',()=>{for(let i=0;i<300;i++){let q=fold();let xs=q.answer.split(',').map(Number);assert.equal(new Set(xs).size,2**q.steps.length);assert.ok(xs.every(x=>x>=0&&x<64));assert.ok(xs.includes(q.hole))}});
@@ -13,3 +14,5 @@ test('letter cues check previous letter, single target checks only current',()=>
 test('alphabet mapping has 26 lettered entrances, ten routes and exactly one correct hut option',()=>{for(let k=0;k<30;k++){const qs=alphabetMapSet();assert.equal(qs.length,10);assert.equal(Object.keys(qs[0].labels).length,26);assert.equal(new Set(qs.map(q=>JSON.stringify(q.blocked))).size,1);for(const q of qs){const id=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);const pathEdges=q.route.slice(1).map((x,i)=>id(x,q.route[i]));assert.equal(q.route[0],q.origin);assert.equal(q.route.at(-1),q.target);assert.ok(pathEdges.every(e=>!q.blocked.includes(e)));const passed=q.huts.filter(h=>h.sides.some(e=>pathEdges.includes(e))).map(h=>String(h.number));assert.equal(q.options.filter(o=>passed.includes(o)).length,1);assert.ok(passed.includes(q.answer));}}});
 
 test('figure formation pieces cover the silhouette and extra cannot replace any by area',()=>{for(let i=0;i<200;i++){let q=formation(),sizes=q.options.map(o=>o.split(',').length),actual=q.options.filter(o=>o!==q.answer);assert.equal(actual.reduce((a,o)=>a+o.split(',').length,0),q.reference.split(',').length);assert.ok(q.answer.split(',').length>Math.max(...actual.map(o=>o.split(',').length)));assert.equal(new Set(q.partition.flat()).size,q.reference.split(',').length);}});
+
+test('every word has bundled MP3 audio',()=>{assert.deepEqual(Object.keys(wordAudio).sort(),[...wordBank].sort());for(const w of wordBank){const b=Buffer.from(wordAudio[w],'base64');assert.ok(b.length>300);assert.equal(b[0],255);assert.equal(b[1]&224,224)}});
