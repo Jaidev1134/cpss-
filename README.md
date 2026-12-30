@@ -149,3 +149,26 @@ The four user-supplied illustrated/handwritten format notes are **unverified**, 
 | Auditory Word Recall | 18 rounds, 8s response target; hear four words and identify three among twelve. Uses original bundled synthesized MP3 word clips, independent of installed browser voices. |
 
 Relaxed practice offers short sessions without answer deadlines. Letter streams have manual advancement, and picture presentation uses a manual second-picture button. Challenge timings are editable; the notes differ on some timings, so these are disclosed defaults for independent practice. All results are local practice metrics, never a selection score. Keyboard and pointer/touch controls are available.
+
+## Coordination and visual interpretation update
+
+The home practice section now includes independent dual-axis coordination, moving-target
+interception, dynamic size judgment, visual search, and a dedicated multi-instrument
+interpretation activity. These are original general aptitude exercises using randomly
+generated stimuli, not official test content or a copy of a selection battery.
+
+- Pursuit and divided attention have keyboard speed settings and mouse/touch controls.
+  Divided attention records separate cue hits, misses, incorrect responses, early
+  responses and median response time. Dual-axis coordination requires both positions
+  to match simultaneously. It does not simulate real pedals or hardware.
+- Motor Practice is self-paced; Challenge begins with a self-paced familiarisation
+  and follows with three 60-second scored rounds. Results show each round, best
+  practice round (lowest mean tracking error or highest exercise accuracy), spread,
+  time in target zone, response time and errors as applicable. Scores are local-only
+  practice metrics, never official scoring or pass predictions.
+- Multi-instrument interpretation uses six simplified educational displays, with
+  questions combining randomized readings. Visual memory includes original mixed
+  letter/digit items; relaxed memory exposure stays until Ready. Color interference
+  alternates between word and ink rules. Timed cognitive answers remain locked;
+  exercise-specific practice timing is not an official timing specification.
+- Keyboard sensitivity and game protocol changes are isolated in history comparisons.
